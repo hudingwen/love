@@ -1033,8 +1033,11 @@ input[type="button"],
 
 .posts { 
 	display: flex;
-	flex-wrap: wrap;
-	margin-top: -3.95%; 
+	flex-wrap: wrap; 
+	margin-top: 30px !important;
+    justify-content: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
 }
 
 .posts .post {
