@@ -1,4 +1,12 @@
 <?php
+// 分页显示数量默认12个
+function change_posts_per_page( $query ) {
+    if ( is_home() && $query->is_main_query() ) {
+        $query->set( 'posts_per_page', 12 );
+    }
+}
+add_action( 'pre_get_posts', 'change_posts_per_page' );
+
 
 // 替换 WordPress 默认的 gallery 输出，让 Fancybox 预览原图
 add_filter('post_gallery', 'custom_gallery_output_fancybox', 10, 3);
@@ -722,5 +730,7 @@ if ( ! function_exists( 'hitchcock_block_editor_styles' ) ) :
 	}
 	add_action( 'enqueue_block_editor_assets', 'hitchcock_block_editor_styles', 1 );
 endif;
+
+
 
 
